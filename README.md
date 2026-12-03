@@ -15,7 +15,7 @@ arquivos locais.
   quantidade de armas e consumo de energia.
 - Calcular os bônus do fabricante para escudo, cooler, armas e produção de
   energia.
-- Disparar armas; armas balísticas consomem munição e podem ser recarregadas.
+- Implementar nas classes de armas disparo e recarga de armas balísticas.
 - Persistir catálogos e loadouts na pasta `data`.
 
 ## Arquitetura, POO e padrões
@@ -35,7 +35,7 @@ arquivos locais.
 - `model/enums.py`: enumerações para fabricantes, tipos e classes, além dos
   bônus associados a cada fabricante.
 - `model/persistencia_txt.py`: conversão entre os objetos do domínio e os
-  registros JSON armazenados nos arquivos `.txt`; também oferece operações
+  registros no formato JSON armazenados nos arquivos `.txt`; também oferece operações
   para carregar, salvar e atualizar os dados.
 
 O fluxo principal é: o menu lê as escolhas, cria os objetos do domínio, a
@@ -54,7 +54,8 @@ Os pilares da Programação Orientada a Objetos aparecem da seguinte forma:
 - **Herança:** tipos específicos de componentes e armas herdam suas
   características das respectivas classes-base.
 - **Polimorfismo:** as classes especializadas implementam comportamentos
-  próprios, como `exibir_dados`, `disparar` e propriedades de consumo.
+  próprios, como `exibir_dados`, `disparar`, `recarregar` e propriedades de
+  consumo.
 
 ### Padrões de projeto
 
@@ -71,12 +72,9 @@ implementação separada do padrão Factory Method.
 `PersistenciaTxt` também desempenha o papel de um **DAO (Data Access Object)**:
 centraliza o acesso aos arquivos, a serialização e a reconstrução dos objetos.
 O menu usa operações como `carregar_loadouts`, `salvar_loadout` e
-`atualizar_loadout`, sem precisar manipular diretamente os arquivos nem
-conhecer os detalhes do JSON.
+`atualizar_loadout`, sem precisar manipular diretamente os arquivos nem conhecer os detalhes da leitura e da escrita dos dados.
 
 O DAO é o padrão adicional que pode ser identificado na implementação atual.
-Como o enunciado cita padrões adicionais como exemplos, confirme com o professor
-se DAO atende à interpretação adotada na disciplina.
 
 ## Requisitos
 
@@ -150,7 +148,8 @@ Esse comando verifica a compilação, mas não substitui testes automatizados.
 ## Dados
 
 Os catálogos e os loadouts ficam na pasta `data`. Os arquivos têm extensão
-`.txt`, mas seu conteúdo é estruturado em JSON.
+`.txt`, mas seu conteúdo é escrito no formato JSON pela biblioteca padrão
+`json` do Python.
 
 - `componentes.txt`: catálogo de componentes civis, militares e stealth, de
   tamanhos 1 a 4.
@@ -159,9 +158,6 @@ Os catálogos e os loadouts ficam na pasta `data`. Os arquivos têm extensão
 - `loadouts.txt`: naves criadas pelo programa.
 
 ## Detalhamento de Aprendizado
-
-Revise e personalize esta seção para refletir sua experiência real antes da
-entrega:
 
 - **Dificuldade encontrada:** manter componentes, armas, tamanho e energia da
   nave compatíveis entre si e salvar objetos de tipos diferentes em arquivos.
@@ -175,11 +171,10 @@ entrega:
 
 Durante o desenvolvimento, foi utilizada a ferramenta **GitHub Copilot** como
 apoio. O Copilot ajudou na criação da persistência dos dados em arquivos `.txt`
-(com conteúdo estruturado em JSON), forneceu sugestões de funções e auxiliou
+(com conteúdo escrito no formato JSON), forneceu sugestões de funções e auxiliou
 na análise de quais padrões de projeto poderiam ser aplicados.
 
 - **Ferramenta:** GitHub Copilot.
-- **Modelo:** Copilot Fusion, nível Standard.
 - **Partes apoiadas:** persistência dos dados, sugestões de funções e análise
   de possíveis padrões de projeto.
 - **Aprendizado com o uso:** as sugestões serviram como apoio para estudar
