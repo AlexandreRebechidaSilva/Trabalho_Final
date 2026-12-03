@@ -18,7 +18,9 @@ arquivos locais.
 - Disparar armas; armas balísticas consomem munição e podem ser recarregadas.
 - Persistir catálogos e loadouts na pasta `data`.
 
-## Organização e conceitos de POO
+## Arquitetura, POO e padrões
+
+### Organização das classes e fluxo
 
 - `main.py`: menu e interação com o usuário.
 - `model/nave.py`: classe `Nave`, que reúne os itens escolhidos e valida
@@ -41,6 +43,8 @@ classe `Nave` valida a montagem e `PersistenciaTxt` grava os dados. Ao consultar
 um loadout, a persistência lê os registros e reconstrói os objetos
 correspondentes.
 
+### Pilares da POO
+
 Os pilares da Programação Orientada a Objetos aparecem da seguinte forma:
 
 - **Abstração:** `Nave`, `Componente` e `Arma` representam conceitos do
@@ -52,9 +56,9 @@ Os pilares da Programação Orientada a Objetos aparecem da seguinte forma:
 - **Polimorfismo:** as classes especializadas implementam comportamentos
   próprios, como `exibir_dados`, `disparar` e propriedades de consumo.
 
-## Padrões de projeto
+### Padrões de projeto
 
-### Fábrica simples (Simple Factory)
+#### Fábrica simples (Simple Factory)
 
 Em `PersistenciaTxt`, os métodos `_criar_componente` e `_criar_arma` leem o
 tipo registrado nos dados e instanciam a classe concreta correspondente. Por
@@ -62,7 +66,7 @@ exemplo, um registro de arma balística é convertido em um objeto
 `ArmaBalistica`. Essa é uma fábrica simples baseada em condicionais; não é uma
 implementação separada do padrão Factory Method.
 
-### Objeto de Acesso a Dados (DAO)
+#### Objeto de Acesso a Dados (DAO)
 
 `PersistenciaTxt` também desempenha o papel de um **DAO (Data Access Object)**:
 centraliza o acesso aos arquivos, a serialização e a reconstrução dos objetos.
