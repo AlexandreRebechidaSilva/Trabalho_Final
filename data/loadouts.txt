@@ -1,0 +1,148 @@
+[
+  {
+    "nome": "metodologia",
+    "fabricante": "ARS",
+    "size": 1,
+    "componentes": [
+      {
+        "tipo": "POWER_PLANT",
+        "nome": "Reator Militar S1",
+        "classe": "MILITAR",
+        "size": 1,
+        "energia_consumida": 1,
+        "energia_produzida": 15
+      },
+      {
+        "tipo": "COOLER",
+        "nome": "Cooler Stealth S1",
+        "classe": "STEALTH",
+        "size": 1,
+        "energia_consumida": 1,
+        "capacidade_resfriamento": 4
+      },
+      {
+        "tipo": "SHIELD",
+        "nome": "Escudo Civil S1",
+        "classe": "CIVIL",
+        "size": 1,
+        "energia_consumida": 1,
+        "bloqueio_dano": 5
+      },
+      {
+        "tipo": "RADAR",
+        "nome": "Radar Stealth S1",
+        "classe": "STEALTH",
+        "size": 1,
+        "energia_consumida": 1,
+        "alcance": 10
+      },
+      {
+        "tipo": "MOTOR_DE_DOBRA",
+        "nome": "Motor de dobra Militar S1",
+        "classe": "MILITAR",
+        "size": 1,
+        "energia_consumida": 1,
+        "velocidade_dobra": 2
+      }
+    ],
+    "armas": [
+      {
+        "tipo": "ENERGIA",
+        "size": 1
+      },
+      {
+        "tipo": "ENERGIA",
+        "size": 1
+      },
+      {
+        "tipo": "ENERGIA",
+        "size": 1
+      },
+      {
+        "tipo": "ENERGIA",
+        "size": 1
+      }
+    ]
+  },
+  {
+    "nome": "prometeus",
+    "fabricante": "IF",
+    "size": 2,
+    "componentes": [
+      {
+        "tipo": "POWER_PLANT",
+        "nome": "Reator Civil S2",
+        "classe": "CIVIL",
+        "size": 2,
+        "energia_consumida": 2,
+        "energia_produzida": 30
+      },
+      {
+        "tipo": "COOLER",
+        "nome": "Cooler Militar S2",
+        "classe": "MILITAR",
+        "size": 2,
+        "energia_consumida": 2,
+        "capacidade_resfriamento": 8
+      },
+      {
+        "tipo": "SHIELD",
+        "nome": "Escudo Stealth S2",
+        "classe": "STEALTH",
+        "size": 2,
+        "energia_consumida": 2,
+        "bloqueio_dano": 10
+      },
+      {
+        "tipo": "RADAR",
+        "nome": "Radar Stealth S2",
+        "classe": "STEALTH",
+        "size": 2,
+        "energia_consumida": 2,
+        "alcance": 20
+      },
+      {
+        "tipo": "MOTOR_DE_DOBRA",
+        "nome": "Motor de dobra Militar S2",
+        "classe": "MILITAR",
+        "size": 2,
+        "energia_consumida": 2,
+        "velocidade_dobra": 4
+      }
+    ],
+    "armas": [
+      {
+        "tipo": "INTERDICAO",
+        "size": 1
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 1
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 2
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 2
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 2
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 2
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 2
+      },
+      {
+        "tipo": "INTERDICAO",
+        "size": 2
+      }
+    ]
+  }
+]

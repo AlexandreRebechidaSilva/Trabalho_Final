@@ -1,0 +1,54 @@
+[
+  {
+    "tipo": "ENERGIA",
+    "size": 1
+  },
+  {
+    "tipo": "ENERGIA",
+    "size": 2
+  },
+  {
+    "tipo": "ENERGIA",
+    "size": 3
+  },
+  {
+    "tipo": "ENERGIA",
+    "size": 4
+  },
+  {
+    "tipo": "BALISTICA",
+    "size": 1,
+    "municao_maxima": 10
+  },
+  {
+    "tipo": "BALISTICA",
+    "size": 2,
+    "municao_maxima": 20
+  },
+  {
+    "tipo": "BALISTICA",
+    "size": 3,
+    "municao_maxima": 30
+  },
+  {
+    "tipo": "BALISTICA",
+    "size": 4,
+    "municao_maxima": 40
+  },
+  {
+    "tipo": "INTERDICAO",
+    "size": 1
+  },
+  {
+    "tipo": "INTERDICAO",
+    "size": 2
+  },
+  {
+    "tipo": "INTERDICAO",
+    "size": 3
+  },
+  {
+    "tipo": "INTERDICAO",
+    "size": 4
+  }
+]
