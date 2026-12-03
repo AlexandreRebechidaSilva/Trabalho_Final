@@ -11,20 +11,35 @@ arquivos locais.
 - Consultar os loadouts salvos.
 - Atualizar os dados de um loadout.
 - Consultar os catálogos de componentes e armas.
-- Validar tamanho, quantidade de armas, componentes obrigatórios e consumo de
+- Validar tamanho, compatibilidade dos itens, componentes obrigatórios,
+  quantidade de armas e consumo de energia.
+- Calcular os bônus do fabricante para escudo, cooler, armas e produção de
   energia.
+- Disparar armas; armas balísticas consomem munição e podem ser recarregadas.
 - Persistir catálogos e loadouts na pasta `data`.
 
 ## Organização e conceitos de POO
 
 - `main.py`: menu e interação com o usuário.
-- `model/nave.py`: classe `Nave` e regras de montagem e validação.
+- `model/nave.py`: classe `Nave`, que reúne os itens escolhidos e valida
+  tamanho, energia, quantidade de armas e presença dos componentes obrigatórios.
 - `model/componentes.py`: classe-base `Componente` e componentes especializados
-  (`PowerPlant`, `Cooler`, `Shield`, `Radar` e `MotorDeDobra`).
+  (`PowerPlant`, `Cooler`, `Shield`, `Radar` e `MotorDeDobra`). Cada tipo
+  mantém seus atributos específicos, como produção de energia, resfriamento,
+  bloqueio, alcance ou velocidade de dobra.
 - `model/armas.py`: classe-base `Arma` e armas especializadas
-  (`ArmaEnergia`, `ArmaBalistica` e `ArmaInterdicao`).
-- `model/enums.py`: enumerações para fabricantes, tipos e classes.
-- `model/persistencia_txt.py`: leitura e gravação dos dados nos arquivos.
+  (`ArmaEnergia`, `ArmaBalistica` e `ArmaInterdicao`). A arma balística mantém
+  munição atual e máxima; os outros tipos não precisam de recarga.
+- `model/enums.py`: enumerações para fabricantes, tipos e classes, além dos
+  bônus associados a cada fabricante.
+- `model/persistencia_txt.py`: conversão entre os objetos do domínio e os
+  registros JSON armazenados nos arquivos `.txt`; também oferece operações
+  para carregar, salvar e atualizar os dados.
+
+O fluxo principal é: o menu lê as escolhas, cria os objetos do domínio, a
+classe `Nave` valida a montagem e `PersistenciaTxt` grava os dados. Ao consultar
+um loadout, a persistência lê os registros e reconstrói os objetos
+correspondentes.
 
 Os pilares da Programação Orientada a Objetos aparecem da seguinte forma:
 
@@ -39,19 +54,25 @@ Os pilares da Programação Orientada a Objetos aparecem da seguinte forma:
 
 ## Padrões de projeto
 
-É possível observar uma **fábrica simples (Simple Factory)** na criação de
-componentes e armas em `PersistenciaTxt`: os métodos `_criar_componente` e
-`_criar_arma` usam o tipo registrado nos dados para instanciar a classe
-concreta correspondente.
+### Fábrica simples (Simple Factory)
 
-Esse comportamento é uma fábrica simples baseada em condicionais; não é uma
-implementação separada do padrão Factory Method. Até o momento, não há um
-segundo padrão de projeto claramente implementado no código. Portanto, para
-atender integralmente ao requisito de dois padrões, será necessário implementar
-e documentar um padrão adicional. **Strategy** pode ser uma opção para
-encapsular regras de cálculo ou validação que possam variar; **State** também
-é uma possibilidade caso a nave venha a ter estados e transições definidos.
-Essas opções são sugestões, não funcionalidades presentes atualmente.
+Em `PersistenciaTxt`, os métodos `_criar_componente` e `_criar_arma` leem o
+tipo registrado nos dados e instanciam a classe concreta correspondente. Por
+exemplo, um registro de arma balística é convertido em um objeto
+`ArmaBalistica`. Essa é uma fábrica simples baseada em condicionais; não é uma
+implementação separada do padrão Factory Method.
+
+### Objeto de Acesso a Dados (DAO)
+
+`PersistenciaTxt` também desempenha o papel de um **DAO (Data Access Object)**:
+centraliza o acesso aos arquivos, a serialização e a reconstrução dos objetos.
+O menu usa operações como `carregar_loadouts`, `salvar_loadout` e
+`atualizar_loadout`, sem precisar manipular diretamente os arquivos nem
+conhecer os detalhes do JSON.
+
+O DAO é o padrão adicional que pode ser identificado na implementação atual.
+Como o enunciado cita padrões adicionais como exemplos, confirme com o professor
+se DAO atende à interpretação adotada na disciplina.
 
 ## Requisitos
 
@@ -139,12 +160,12 @@ Revise e personalize esta seção para refletir sua experiência real antes da
 entrega:
 
 - **Dificuldade encontrada:** manter componentes, armas, tamanho e energia da
-  nave compatíveis entre si.
-- **Como resolvi:** centralizei as validações na classe `Nave` e validei as
-  entradas do usuário antes de salvar o loadout.
+  nave compatíveis entre si e salvar objetos de tipos diferentes em arquivos.
+- **Como resolvi:** concentrei as regras de montagem na classe `Nave` e a
+  conversão entre objetos e registros na classe `PersistenciaTxt`.
 - **Principal aprendizado:** aplicar encapsulamento, herança e polimorfismo
-  para representar diferentes tipos de componentes e armas, mantendo suas
-  regras específicas.
+  para representar componentes e armas especializados, e separar as regras do
+  domínio do acesso aos dados.
 
 ## Declaração de Uso de IA
 
